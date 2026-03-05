@@ -1,0 +1,13 @@
+command:
+  - uvicorn
+  - backend.main:app
+  - --host
+  - 0.0.0.0
+  - --port
+  - "8000"
+
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    value: b8677014f84029c2
+  - name: CATALOG
+    value: mmt_feature_extract_catalog
