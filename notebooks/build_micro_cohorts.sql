@@ -6,7 +6,7 @@
 
 -- COMMAND ----------
 
-USE CATALOG mmt_feature_extract_catalog;
+USE CATALOG tpl_feature_extract_catalog;
 
 -- COMMAND ----------
 
@@ -51,11 +51,11 @@ SELECT
     ELSE 'General Travellers'
   END AS segment_name,
   CASE
-    WHEN ARRAY_CONTAINS(searched_destinations, 'Goa') THEN 'Goa flights starting at Rs 2,999! Book now on MakeMyTrip.'
+    WHEN ARRAY_CONTAINS(searched_destinations, 'Goa') THEN 'Goa flights starting at Rs 2,999! Book now on TravelPlan.'
     WHEN ARRAY_CONTAINS(searched_destinations, 'Manali') OR ARRAY_CONTAINS(searched_destinations, 'Shimla') THEN 'Escape to the hills! Manali & Shimla packages from Rs 7,999.'
     WHEN ARRAY_CONTAINS(searched_destinations, 'Dubai') OR ARRAY_CONTAINS(searched_destinations, 'Bangkok') OR ARRAY_CONTAINS(searched_destinations, 'Singapore') THEN 'International getaways from Rs 14,999. Fly with top airlines!'
     WHEN ARRAY_CONTAINS(searched_destinations, 'Maldives') OR ARRAY_CONTAINS(searched_destinations, 'Bali') THEN 'Beach paradise awaits! Maldives & Bali deals this season.'
-    ELSE 'Plan your next trip with MakeMyTrip. Exclusive deals inside!'
+    ELSE 'Plan your next trip with TravelPlan. Exclusive deals inside!'
   END AS generic_campaign_message,
   'email' AS campaign_channel,
   'batch_weekly' AS send_frequency,

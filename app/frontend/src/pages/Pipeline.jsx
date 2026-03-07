@@ -167,7 +167,7 @@ export default function Pipeline() {
         <div style={{fontSize: 13, color: '#8b949e', lineHeight: 2}}>
           <div>1️⃣ <strong>Generate events</strong> — Run the event generator locally to push new events via Zerobus</div>
           <div style={{fontSize: 12, color: '#6e7681', marginLeft: 28, fontFamily: 'monospace'}}>
-            python3 mmt_event_generator.py --journeys 20 --users 200
+            python3 tpl_event_generator.py --journeys 20 --users 200
           </div>
           <div>2️⃣ <strong>Check pending</strong> — Refresh this page to see new pending events</div>
           <div>3️⃣ <strong>Run Agent Pipeline</strong> — Click to process new events through the LLM agent</div>

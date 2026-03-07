@@ -12,7 +12,7 @@ export default function EventStream() {
     <div>
       <div className="page-header">
         <h2>📡 Live Event Stream</h2>
-        <p>Raw user events flowing from the MakeMyTrip app via Zerobus Ingest</p>
+        <p>Raw user events flowing from the TravelPlan app via Zerobus Ingest</p>
       </div>
 
       {stats.data && (

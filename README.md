@@ -1,17 +1,17 @@
-# MakeMyTrip — Agent-Powered Feature Extraction Demo
+# TravelPlan — Agent-Powered Feature Extraction Demo
 
 A Databricks demo showcasing real-time, LLM-powered user feature extraction for personalized travel engagement. Contrasts traditional batch segmentation ("before") with agent-powered micro-cohorts and nudges ("after").
 
 **[Customer Demo Deck](https://docs.google.com/presentation/d/1KQ5iocFgUIbDHCb2NO7eVkeo05e013DD21tCFuGHBmA/edit)**
-**[Live App](https://mmt-personalization-7474657883769980.aws.databricksapps.com)**
-**Workspace:** `fevm-mmt-feature-extract.cloud.databricks.com`
+**[Live App](https://tpl-personalization-7474657883769980.aws.databricksapps.com)**
+**Workspace:** `fevm-tpl-feature-extract.cloud.databricks.com`
 
 ---
 
 ## Architecture
 
 ```
-mmt_event_generator.py
+tpl_event_generator.py
         |
         | Zerobus SDK (real-time streaming)
         ↓
@@ -35,16 +35,16 @@ features.micro_cohorts + features.nudge_queue  (Activation)
 Before vs After Dashboard
 ```
 
-**Catalog:** `mmt_feature_extract_catalog`
+**Catalog:** `tpl_feature_extract_catalog`
 **Warehouse:** `b8677014f84029c2`
 
 ---
 
 ## Components
 
-### 1. Event Generator (`mmt_event_generator.py`)
+### 1. Event Generator (`tpl_event_generator.py`)
 
-Simulates realistic MakeMyTrip user journeys and pushes events via the Zerobus SDK.
+Simulates realistic TravelPlan user journeys and pushes events via the Zerobus SDK.
 
 **User Journey:**
 ```
@@ -58,21 +58,21 @@ booking_confirmed / booking_abandoned → app_close
 pip install -r requirements.txt
 
 # Generate 20 journeys across 200 users (default)
-python3 mmt_event_generator.py
+python3 tpl_event_generator.py
 
 # Custom run
-python3 mmt_event_generator.py --journeys 20 --users 200 --delay 0.1
+python3 tpl_event_generator.py --journeys 20 --users 200 --delay 0.1
 
 # Dry run (no Zerobus write)
-python3 mmt_event_generator.py --dry-run
+python3 tpl_event_generator.py --dry-run
 ```
 
 **Zerobus config** (`.env`):
 ```
-DATABRICKS_WORKSPACE_URL=https://fevm-mmt-feature-extract.cloud.databricks.com
+DATABRICKS_WORKSPACE_URL=https://fevm-tpl-feature-extract.cloud.databricks.com
 ZEROBUS_CLIENT_ID=<service-principal-client-id>
 ZEROBUS_CLIENT_SECRET=<service-principal-secret>
-TARGET_TABLE=mmt_feature_extract_catalog.raw.user_events
+TARGET_TABLE=tpl_feature_extract_catalog.raw.user_events
 ZEROBUS_SERVER_ENDPOINT=https://7474657883769980.zerobus.us-east-1.cloud.databricks.com
 ```
 
@@ -195,7 +195,7 @@ GET  /api/comparison/side-by-side
 
 ```bash
 # Step 1: Generate events (run locally)
-python3 mmt_event_generator.py --journeys 20 --users 200
+python3 tpl_event_generator.py --journeys 20 --users 200
 
 # Step 2: In the app — "Run Pipeline" tab
 # Click: Build User Preferences → Run Agent Extraction → Build Micro-Cohorts
@@ -219,13 +219,13 @@ cd app
 cd frontend && npm run build && cd ..
 
 # Upload to workspace
-databricks workspace import-dir . /Workspace/Users/nitin.mehta@databricks.com/mmt-app \
-  --profile fevm-mmt-feature-extract --overwrite
+databricks workspace import-dir . /Workspace/Users/nitin.mehta@databricks.com/tpl-app \
+  --profile fevm-tpl-feature-extract --overwrite
 
 # Deploy
-databricks apps deploy mmt-personalization \
-  --source-code-path /Workspace/Users/nitin.mehta@databricks.com/mmt-app \
-  --profile fevm-mmt-feature-extract
+databricks apps deploy tpl-personalization \
+  --source-code-path /Workspace/Users/nitin.mehta@databricks.com/tpl-app \
+  --profile fevm-tpl-feature-extract
 ```
 
 ---

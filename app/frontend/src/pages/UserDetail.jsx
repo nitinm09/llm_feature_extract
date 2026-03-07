@@ -43,7 +43,7 @@ export default function UserDetail() {
               <span className="detail-value">Weekly batch</span>
             </div>
             <div style={{marginTop: 12}}>
-              <div className="old-msg">{trad?.generic_campaign_message || 'Plan your next trip with MakeMyTrip.'}</div>
+              <div className="old-msg">{trad?.generic_campaign_message || 'Plan your next trip with TravelPlan.'}</div>
             </div>
           </div>
           <div className="comparison-arrow">→</div>

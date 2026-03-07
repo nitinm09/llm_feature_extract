@@ -7,11 +7,11 @@ from fastapi.responses import FileResponse
 from databricks.sdk import WorkspaceClient
 from pydantic import BaseModel
 
-app = FastAPI(title="MMT Personalization Engine")
+app = FastAPI(title="TPL Personalization Engine")
 
 WAREHOUSE_ID = os.environ.get("DATABRICKS_WAREHOUSE_ID", "b8677014f84029c2")
-CATALOG = os.environ.get("CATALOG", "mmt_feature_extract_catalog")
-NOTEBOOK_PATH = "/Users/nitin.mehta@databricks.com/mmt-feature-extract"
+CATALOG = os.environ.get("CATALOG", "tpl_feature_extract_catalog")
+NOTEBOOK_PATH = "/Users/nitin.mehta@databricks.com/tpl-feature-extract"
 
 w = WorkspaceClient()
 
@@ -264,7 +264,7 @@ def run_pipeline(req: RunPipelineRequest):
     for name in to_run:
         try:
             run = w.jobs.submit(
-                run_name=f"mmt-{name}",
+                run_name=f"tpl-{name}",
                 tasks=[{
                     "task_key": name,
                     "sql_task": {

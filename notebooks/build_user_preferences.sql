@@ -1,11 +1,11 @@
 -- Databricks notebook source
 -- MAGIC %md
 -- MAGIC # Build User Preferences (Silver Layer)
--- MAGIC Extracts user preferences from raw MMT app events into `features.user_preferences`
+-- MAGIC Extracts user preferences from raw TPL app events into `features.user_preferences`
 
 -- COMMAND ----------
 
-USE CATALOG mmt_feature_extract_catalog;
+USE CATALOG tpl_feature_extract_catalog;
 
 -- COMMAND ----------
 

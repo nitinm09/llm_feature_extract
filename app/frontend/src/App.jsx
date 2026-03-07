@@ -23,7 +23,7 @@ export default function App() {
     <div className="app-layout">
       <aside className="sidebar">
         <div className="sidebar-logo">
-          <h1>MMT Personalization</h1>
+          <h1>TPL Personalization</h1>
           <p>Agent-Powered Feature Extraction</p>
         </div>
         {NAV_ITEMS.map(item => (

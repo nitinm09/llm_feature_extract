@@ -9,7 +9,7 @@
 
 -- COMMAND ----------
 
-USE CATALOG mmt_feature_extract_catalog;
+USE CATALOG tpl_feature_extract_catalog;
 
 -- COMMAND ----------
 
@@ -114,7 +114,7 @@ WITH raw_insights AS (
     ai_query(
       'databricks-claude-sonnet-4-6',
       CONCAT(
-        'You are a travel behavior analyst for MakeMyTrip. Analyze this user session and extract behavioral insights.\n\n',
+        'You are a travel behavior analyst for TravelPlan. Analyze this user session and extract behavioral insights.\n\n',
         session_summary,
         '\n\nReturn ONLY a valid JSON object with these fields (no markdown, no code fences, no explanation):\n',
         '{"travel_intent":"planning|exploring|ready_to_book|impulse|price_checking",',

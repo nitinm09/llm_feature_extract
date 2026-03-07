@@ -1,6 +1,6 @@
 """
-MakeMyTrip App Event Generator
-Simulates realistic user journeys on the MMT app and pushes events via Zerobus SDK.
+TravelPlan App Event Generator
+Simulates realistic user journeys on the TPL app and pushes events via Zerobus SDK.
 """
 
 import os
@@ -23,7 +23,7 @@ CLIENT_ID = os.environ["ZEROBUS_CLIENT_ID"]
 CLIENT_SECRET = os.environ["ZEROBUS_CLIENT_SECRET"]
 TARGET_TABLE = os.environ["TARGET_TABLE"]
 
-# --- Realistic MMT Data ---
+# --- Realistic TPL Data ---
 CITIES = [
     "Mumbai", "Delhi", "Bangalore", "Chennai", "Kolkata", "Hyderabad",
     "Pune", "Ahmedabad", "Jaipur", "Lucknow", "Goa", "Kochi",
@@ -231,7 +231,7 @@ def generate_journey(user):
             "price_inr": flight_price,
             "cabin_class": random.choice(CABIN_CLASSES),
             "travellers": num_adults + num_children,
-            "coupon_applied": random.choice([None, "MMTFIRST", "FLYSALE", "NEWUSER500", None, None]),
+            "coupon_applied": random.choice([None, "TPLFIRST", "FLYSALE", "NEWUSER500", None, None]),
         }))
 
         # Hotel booking
@@ -261,7 +261,7 @@ def generate_journey(user):
         }))
 
         if payment_success:
-            booking_id = f"MMT{uuid.uuid4().hex[:10].upper()}"
+            booking_id = f"TPL{uuid.uuid4().hex[:10].upper()}"
             events.append(make_event("booking_confirmed", user, session_id, {
                 "booking_id": booking_id,
                 "destination": dest,
@@ -291,7 +291,7 @@ def generate_journey(user):
 
 def main():
     import argparse
-    parser = argparse.ArgumentParser(description="MakeMyTrip Event Generator with Zerobus")
+    parser = argparse.ArgumentParser(description="TravelPlan Event Generator with Zerobus")
     parser.add_argument("--users", type=int, default=200, help="Number of users in pool")
     parser.add_argument("--journeys", type=int, default=50, help="Number of user journeys to generate")
     parser.add_argument("--delay", type=float, default=0.01, help="Delay between events in seconds")
